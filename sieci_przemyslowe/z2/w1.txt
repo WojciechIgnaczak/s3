@@ -252,4 +252,8 @@ ramki z modbus'a kilka ramek.zdekodowac zmiennej długosci
  wrzuc na leon .
                      
                      jaki rejstr, suma kontrolna itp.
-                     
+
+2 pytania z teorii
+
+jak rozpoznac czy zmienne dlugosci, jak wyglada budowa ramki stala, zmienna dlugosc
+
