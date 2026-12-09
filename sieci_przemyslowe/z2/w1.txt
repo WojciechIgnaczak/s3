@@ -248,6 +248,6 @@ LonWorks
 
 
 
-ramki z modbus'a kilka ramek. wrzuc na leon zdekodowac zmiennej długosci
-
+ramki z modbus'a kilka ramek.zdekodowac zmiennej długosci
+ wrzuc na leon .
                      
