@@ -130,6 +130,8 @@ pole danych zaczyna sie 3 znakowym naglowkiem: adres wezla odbiorny DA, adres we
 wystawienie adresu DA=127 powoduje przeslanie komuniaktu rozgloszenia broadcast do wszystkich wezlow.
 odebranie komunikatu sprawdza: bit start/stopu, parzystosci znaku, ograniczniki poczatku/konca,sume kontrolna komunikatu FCS. Wykrycie bledu powoduje odrzucenie komunikatu.
 
+
+
 Komunikacja master-slave: master-- wysyła komunikat(stopka, dane wyjsciowe, nagłówek)akcji-> slave dp
 przetwarzane i idzie w w odwrotnej kolejnosci nagłówek wchodzi do master, dane wejściowe, stopka- nazwywa się komunikat odpowiedzi
 
@@ -146,13 +148,14 @@ Master--- syn, SD2, LE, LEr, SD2, DA, SA, FC, DU, FCS, ED-->slave
 
 
 syn-synchronization time 
-SD2-znacznik 2 typu
+SD2-znacznik 2 typu (Start Delimiter)
 LE-dlugosc ramki komunikatu
 LEr-powtorzona dlugosc ramki komunikatu
 DA-destination adres
 SA-adres wezla zrodlowego source adres
 DU- data unit, dane
 FCS-suma kontrolna
+FC - znacznik sterujący 
 ED-ogranicznik konca , end delimiter
 
 Dane są w znaczniku DU.
@@ -160,6 +163,76 @@ Dane są w znaczniku DU.
 
 RS-requests,set (wyslij i ustaw, bez potwierdzenia)
 RR-requests, response (wyślij i odbierz)
+
+
+napisz struktura ogolna ramki 2 typu np/
+
+
+ProfiBus FMS- do przesylania wiekszej liczby danycyh miedzy sterownikami PLC, sterujące... Opiera sie na klient-serwer. Struktura multi-master.
+Definiuje wartwe aplikacji ISO/OSI.
+Operacje:
+requests
+indication sygnalizacja odebrania
+response przekazanie potwierdzenia
+confirm sygnalizacja odebrania potwierdzenia
+
+Komunikacja z użądzenia z katalogu OD
+
+Przewód Belden - odporny na wystapienia pol elektromagnetycznych i działanie ognia.
+
+
+
+ProfiBus PA - połączenia realizowane standardem, stosowanie sieci w środowisku zagrozonym wybuchem, do transmisji i zasilania wykorzystuje sie te same przewody, predkosc ni eprzekracza 32kb/s. Do 1 segmentu kabla można połączyć 32 urzadzenia. 
+Siec PA z FMS można ze sobą połączyć za pomoca odpowiednich sprzęgów.
+
+
+
+ARCHITEKTURA PROTOKOŁU ProfiBus
+(rysunek w zeszycie)
+
+LA layear application
+
+LLD layer lay data
+
+LP layer physical
+
+Cechh:
+łącze danych FDL - field data link
+profibus ps pa uzywaja DP V0
+pa w war. fizyczna pracuje na protokole MBP     
+
+Profibus DP V0 - cykliczna wymiana danych miedzy pc, plc a slave
+DP V1 - acykliczna danych pomiedzy PC, plc a slave
+DP V2- wymiana danych multicastowych, nadawca-odbiorca, synchronizacjazegara, redundancja
+
+
+ProfiBus PA - zaprojektowany do instalacji niebezpiecznych
+
+wartswa fizyczna obnizone napiecie, przez to inna kodowanie danych tzw. kod manchaster
+
+liczba uzadzeń w DP : podzial ze wzgledu na protokol rs-485 : w segmencie sieci 32, stacji adresowanych: 127.(126 slave +dp master), maksymalnie 9 wzmacniaczy sygnałów. liczba slotów stacji 64
+
+
+Cykl pracy sieci profibus dp:
+zeszyt 13.11
+
+1. sprawdzenie dostepnosci i statusu
+2. inicjalizacja
+3. wymiana danych procesowych
+
+Brak diagnostyki w slave
+
+Na poczatku master-slave musa sie dogadac
+
+jesli slave nie zglasza bledu, master zaczyna wymiane danych(traw do  momentu np. odebrania anych od slave z wyższym priorytetem)
+
+
+Rodzaje urzadzen profibus DP:
+- stacja master klasy 1 DP-MS1 (cykliczna danych wymiana procesowych) np. plc
+- stacja master klsy 2 DP-MS2 (acykliczna wymiana danych) np. diagnostyka, parametryzacja, wymiana danych z parametrem na zadanie np. odczyt diagnostyki, odczyt konfiguracji, zapis/odczyt rekordow danycyh np. programator, konfiguratir
+- stacja DP-SLAVE cykliczna danych procesowych ze stacja dp-master np. modul wejsc/wyjsc, enkoder, przepływomierz, wymienia dane z stacja DP-MS1, przykład: zwrotnica
+
+
 
 
 
@@ -170,3 +243,11 @@ Modbus
 CAN
 
 LonWorks
+
+
+
+
+
+ramki z modbus'a kilka ramek. wrzuc na leon zdekodowac zmiennej długosci
+
+                     
