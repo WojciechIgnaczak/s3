@@ -257,3 +257,4 @@ ramki z modbus'a kilka ramek.zdekodowac zmiennej długosci
 
 jak rozpoznac czy zmienne dlugosci, jak wyglada budowa ramki stala, zmienna dlugosc
 
+
