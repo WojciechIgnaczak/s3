@@ -251,3 +251,5 @@ LonWorks
 ramki z modbus'a kilka ramek.zdekodowac zmiennej długosci
  wrzuc na leon .
                      
+                     jaki rejstr, suma kontrolna itp.
+                     
